@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Stop at the first failing command: a failed changelog update (docker/dch) must
+# never reach "git tag" / "git push", since pushing a tag starts the release workflow.
+set -e
+
 NGINX_PACKAGES_URL=https://nginx.org/packages/mainline
 
 NGINX_DEB_VERSION=`curl -s ${NGINX_PACKAGES_URL}/debian/pool/nginx/n/nginx/ |grep '"nginx_' | sed -n "s/^.*\">nginx_\(.*\)\~.*$/\1/p" |sort -Vr |head -1`
