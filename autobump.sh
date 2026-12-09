@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Stop at the first failing command: a failed changelog update (docker/dch) must
+# never reach "git tag" / "git push", since pushing a tag starts the release workflow.
+set -e
+
 NGINX_DEB_VERSION=`curl -s https://nginx.org/packages/debian/pool/nginx/n/nginx/ |grep '"nginx_' | sed -n "s/^.*\">nginx_\(.*\)\~.*$/\1/p" |sort -Vr |head -1`
 # Latest stable tag, read with git rather than the GitHub API: the API is
 # rate-limited (60 req/h per IP when unauthenticated), which silently returned
